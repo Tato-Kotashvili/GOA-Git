@@ -1,0 +1,19 @@
+.parent {
+    width: 100%;
+    border: solid 2px lime;
+    display: flex;
+}
+.menu {
+    width: 150px;
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: center;
+    align-items: center;
+    border-right: lime 2px solid;
+}
+img {
+    flex: 0 0 100px;
+}
+button {
+    flex: 0 0 100px;
+}

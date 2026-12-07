@@ -1,0 +1,16 @@
+.parent {
+    width: 70%;
+    height: 400px;
+    border: 2px solid red;
+    display: flex;
+}
+.child {
+    height: 200px;
+    flex-basis: 200px;
+    background-color: aqua;
+    flex-shrink: 1;
+    border: 2px solid green;
+}
+#two {
+    flex-shrink: 0;
+}

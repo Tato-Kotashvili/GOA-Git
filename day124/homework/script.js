@@ -183,7 +183,7 @@ class HotelRoom{
         else if(nights >= 10){
             totalPrice -= totalPrice * 0.2
         }
-        return 'total: ' + totalPrice
+        return totalPrice
     }
     showInfo(){
         return `room number: ${this.roomNumber}\nroom type: ${this.roomType}\nfloor: ${this.floor}\nprice per night: ${this.#pricePerNight}\nis booked: ${this.#isBooked}`
@@ -191,11 +191,10 @@ class HotelRoom{
 }
 class LuxuryRoom extends HotelRoom{
     #serviceFee = 50
-    constructor(roomNumber,roomType,floor,pricePerNight,isBooked,hasJacuzzi,hasBalcony,serviceFee){
+    constructor(roomNumber,roomType,floor,pricePerNight,isBooked,hasJacuzzi,hasBalcony){
         super(roomNumber,roomType,floor,pricePerNight,isBooked)
         this.hasJacuzzi = hasJacuzzi
         this.hasBalcony = hasBalcony
-        this.#serviceFee = serviceFee
     }
     get serviceFee(){
         return 'service fee: ' + this.#serviceFee
@@ -213,7 +212,7 @@ class LuxuryRoom extends HotelRoom{
         this.#serviceFee += price 
     }
     calculateTotalPrice(nights){
-        let price = nights * this.pricePerNight + this.#serviceFee
+        let price = nights * this.pricePerNight + this.calculateDiscount(nights)
         return 'total price: ' + price
     }
     showLuxuryInfo(){
@@ -226,5 +225,4 @@ console.log(luxury.cancelBooking())
 console.log(luxury.bookRoom(10))
 console.log(luxury.calculateDiscount(10))
 luxury.addLuxuryService('bed breakfast',30)
-// console.log(luxury.calculateTotalPrice(50))
 console.log(luxury.showLuxuryInfo())
